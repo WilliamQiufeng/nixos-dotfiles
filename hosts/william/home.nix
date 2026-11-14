@@ -45,7 +45,7 @@
     git-credential-manager
 
     # Apps
-    inputs.septabee.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (import ../../packages/septabee { inherit pkgs inputs; })
     microsoft-edge # From 25.05 because Sync on work accounts break on 25.11
     discord
     vesktop

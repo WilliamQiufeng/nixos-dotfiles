@@ -12,15 +12,15 @@ nixpkgs.lib.nixosSystem {
   inherit system;
   modules = [
     ./configuration.nix
-    {
+    ({ pkgs, ... }: {
       security.wrappers.septabee = {
-        source = "${inputs.septabee.packages.${system}.default}/bin/septabee";
+        source = "${import ../../packages/septabee { inherit pkgs inputs; }}/bin/septabee";
         owner = "root";
         group = "wheel";
         permissions = "u=rx,g=rx,o=";
         capabilities = "cap_sys_nice+ep";
       };
-    }
+    })
     {
       nixpkgs.overlays = [
         nix4vscode.overlays.default

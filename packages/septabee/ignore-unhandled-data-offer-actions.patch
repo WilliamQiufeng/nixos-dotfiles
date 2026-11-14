@@ -1,0 +1,16 @@
+diff --git a/src/connection.c b/src/connection.c
+--- a/src/connection.c
++++ b/src/connection.c
+@@ -1236,6 +1236,12 @@ wl_closure_invoke(struct wl_closure *closure, uint32_t flags,
+ 			  target->id, target->interface->name);
+ 	}
+ 
++	/* Septabee bundles GLFW with no callbacks for these v3 DnD events. */
++	if (strcmp(target->interface->name, "wl_data_offer") == 0 &&
++	    (opcode == 1 || opcode == 2)) {
++		wl_closure_clear_fds(closure);
++		return;
++	}
+ 	if (!implementation[opcode]) {
+ 		wl_abort("listener function for opcode %u of %s is NULL\n",
+ 			 opcode, target->interface->name);
