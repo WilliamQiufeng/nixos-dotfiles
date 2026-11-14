@@ -8,6 +8,11 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    septabee = {
+      url = "github:WilliamQiufeng/septabee-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix4vscode = {
       url = "github:nix-community/nix4vscode";
       inputs.nixpkgs.follows = "nixpkgs";

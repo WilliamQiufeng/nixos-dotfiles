@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   pkgs,
   nix4vscode,
   pkgs-2505,
@@ -44,6 +45,7 @@
     git-credential-manager
 
     # Apps
+    inputs.septabee.packages.${pkgs.stdenv.hostPlatform.system}.default
     microsoft-edge # From 25.05 because Sync on work accounts break on 25.11
     discord
     vesktop

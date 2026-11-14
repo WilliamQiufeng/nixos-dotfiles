@@ -117,7 +117,28 @@
         "nix4vscode": "nix4vscode",
         "nixpkgs": "nixpkgs",
         "nixpkgs_2505": "nixpkgs_2505",
-        "nixpkgs_unstable": "nixpkgs_unstable"
+        "nixpkgs_unstable": "nixpkgs_unstable",
+        "septabee": "septabee"
+      }
+    },
+    "septabee": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794602628,
+        "narHash": "sha256-JY1SQYht45fTjFCCo7IBXW65kk+dfdxsnNqtXLw4e14=",
+        "owner": "WilliamQiufeng",
+        "repo": "septabee-flake",
+        "rev": "78111b44dff0995f524737d7b52d42d691fcee18",
+        "type": "github"
+      },
+      "original": {
+        "owner": "WilliamQiufeng",
+        "repo": "septabee-flake",
+        "type": "github"
       }
     },
     "systems": {

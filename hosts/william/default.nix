@@ -13,6 +13,15 @@ nixpkgs.lib.nixosSystem {
   modules = [
     ./configuration.nix
     {
+      security.wrappers.septabee = {
+        source = "${inputs.septabee.packages.${system}.default}/bin/septabee";
+        owner = "root";
+        group = "wheel";
+        permissions = "u=rx,g=rx,o=";
+        capabilities = "cap_sys_nice+ep";
+      };
+    }
+    {
       nixpkgs.overlays = [
         nix4vscode.overlays.default
         (final: prev: {
@@ -68,6 +77,7 @@ nixpkgs.lib.nixosSystem {
         users.william = import ./home.nix;
         backupFileExtension = "backup";
         extraSpecialArgs = {
+          inherit inputs;
           inherit nix4vscode;
           inherit pkgs-2505;
           inherit pkgs-unstable;
