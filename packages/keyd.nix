@@ -10,6 +10,7 @@
       settings.main = {
         capslock = "f13";
       };
+      settings.shift.capslock = "capslock";
     };
   };
 }
