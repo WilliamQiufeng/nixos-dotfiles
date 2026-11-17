@@ -128,11 +128,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794691277,
-        "narHash": "sha256-8AyUY2/KRfpQwxH7zpBPUncEi1sdI4EBLnfms5SzYN0=",
+        "lastModified": 1794748916,
+        "narHash": "sha256-C9uYlZSWzvIVL2PgcW8MT5vEtv7PaJ6ouSc2+gZ07ZE=",
         "owner": "WilliamQiufeng",
         "repo": "septabee-flake",
-        "rev": "9d3d1eafda1b1390f58c3b008efde6be603f7518",
+        "rev": "adb5bcaee4604f6518852efa705223db7b9ff1b5",
         "type": "github"
       },
       "original": {
