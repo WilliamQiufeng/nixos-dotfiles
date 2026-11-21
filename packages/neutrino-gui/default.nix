@@ -13,6 +13,7 @@ let
     rmdir "$out/windows（調声支援ツール）.v3.2.6.ex"
   '';
   launcher = pkgs.writeShellScriptBin "neutrino-gui" ''
+  set -e
   data_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/neutrino-gui"
   mkdir -p "$data_dir/app/model"
   for name in bin settings license; do
@@ -24,8 +25,15 @@ let
   chmod -R u+w "$data_dir/app/NEUTRINOTyouseiSienTool-v1.11.0.0"
   [ -e "$data_dir/app/NEUTRINO調声支援ツール.exe" ] || cp "${package}/app/NEUTRINO調声支援ツール.exe" "$data_dir/app/"
   export WINEPREFIX="$data_dir/wine-prefix"
+  if [ ! -e "$WINEPREFIX/drive_c/windows/dotnet48.installed.workaround" ]; then
+    WINE="${pkgs.wineWow64Packages.stable}/bin/wine" PATH="${pkgs.wineWow64Packages.stable}/bin:$PATH" "${pkgs.winetricks}/bin/winetricks" -q dotnet48
+  fi
   # Wine renders WPF popup menus black with hardware rendering.
-  "${pkgs.wineWow64Packages.stable}/bin/wine" reg add 'HKCU\Software\Microsoft\Avalon.Graphics' /v DisableHWAcceleration /t REG_DWORD /d 1 /f >/dev/null
+  WINEDEBUG=-all "${pkgs.wineWow64Packages.stable}/bin/wine" reg add 'HKCU\Software\Microsoft\Avalon.Graphics' /v DisableHWAcceleration /t REG_DWORD /d 1 /f >/dev/null
+  WINEDEBUG=-all "${pkgs.wineWow64Packages.stable}/bin/wine" reg add 'HKCU\Software\Wine\Fonts\Replacements' /v Arial /t REG_SZ /d 'Liberation Sans' /f >/dev/null
+  for name in 'Yu Gothic UI' 'Meiryo UI' Meiryo 'MS Gothic'; do
+    WINEDEBUG=-all "${pkgs.wineWow64Packages.stable}/bin/wine" reg add 'HKCU\Software\Wine\Fonts\Replacements' /v "$name" /t REG_SZ /d 'Noto Sans CJK JP' /f >/dev/null
+  done
   cd "$data_dir/app"
   exec "${pkgs.wineWow64Packages.stable}/bin/wine" "NEUTRINO調声支援ツール.exe" "$@"
   '';
