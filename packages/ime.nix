@@ -12,6 +12,7 @@
       addons = with pkgs; [
         fcitx5-gtk # alternatively, kdePackages.fcitx5-qt
         qt6Packages.fcitx5-chinese-addons # table input method support
+        fcitx5-mozc # japanese
         fcitx5-nord # a color theme
       ];
 
@@ -34,6 +35,7 @@
         inputMethod = {
           GroupOrder = {
             "0" = "Default";
+            "1" = "Japanese";
           };
 
           "Groups/0" = {
@@ -49,6 +51,22 @@
 
           "Groups/0/Items/1" = {
             Name = "pinyin";
+            Layout = "";
+          };
+
+          "Groups/1" = {
+            Name = "Japanese";
+            "Default Layout" = "us";
+            DefaultIM = "mozc";
+          };
+
+          "Groups/1/Items/0" = {
+            Name = "keyboard-us";
+            Layout = "";
+          };
+
+          "Groups/1/Items/1" = {
+            Name = "mozc";
             Layout = "";
           };
         };
