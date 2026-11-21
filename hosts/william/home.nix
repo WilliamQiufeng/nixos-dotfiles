@@ -42,6 +42,7 @@
 
   home.packages = with pkgs; [
     (import ../../packages/neutrino { inherit pkgs; })
+    (import ../../packages/neutrino-gui { inherit pkgs; })
     # Git Credential Manager
     git-credential-manager
 
@@ -105,6 +106,7 @@
     pkgs-unstable.xournalpp
     
   ];
+
 
   # ----- GIT -----
   programs.git = {
