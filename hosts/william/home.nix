@@ -41,6 +41,7 @@
   };
 
   home.packages = with pkgs; [
+    (import ../../packages/neutrino { inherit pkgs; })
     # Git Credential Manager
     git-credential-manager
 
