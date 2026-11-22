@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "flake-parts": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "reaper-flake",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793576659,
+        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -110,6 +131,28 @@
         "type": "github"
       }
     },
+    "reaper-flake": {
+      "inputs": {
+        "flake-parts": "flake-parts",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "wdl": "wdl"
+      },
+      "locked": {
+        "lastModified": 1795318810,
+        "narHash": "sha256-BtIb7l8Kko8id7PtoBoydR61NIKtwgrQxfK/O20mpyA=",
+        "owner": "9Prestidigitator",
+        "repo": "reaper-flake",
+        "rev": "4e50d6d03d7ea32d697828eb8a367b5ce31d0dea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "9Prestidigitator",
+        "repo": "reaper-flake",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
@@ -118,6 +161,7 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs_2505": "nixpkgs_2505",
         "nixpkgs_unstable": "nixpkgs_unstable",
+        "reaper-flake": "reaper-flake",
         "septabee": "septabee"
       }
     },
@@ -154,6 +198,23 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "wdl": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795291378,
+        "narHash": "sha256-qE424afveQaKq06goUomUcfRyhBhI8JV6/lhGelovzQ=",
+        "owner": "justinfrankel",
+        "repo": "WDL",
+        "rev": "dc0f5f48914bdc40ef5cb7bdb5c2c8db0855ffea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "justinfrankel",
+        "ref": "pull/40/merge",
+        "repo": "WDL",
         "type": "github"
       }
     }

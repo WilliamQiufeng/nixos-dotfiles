@@ -9,6 +9,7 @@
 }:
 {
   imports = [
+    inputs.reaper-flake.homeModules.reaper
     ../../config/obs/config.nix
     ../../config/nvidia/home.nix
     ../../packages/shell/zsh.nix
@@ -18,6 +19,8 @@
     ../../packages/lunar-client/home.nix
     ../../packages/rider/home.nix
   ];
+
+  programs.reaper.enable = true;
 
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
