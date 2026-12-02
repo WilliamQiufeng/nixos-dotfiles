@@ -12,13 +12,33 @@ nixpkgs.lib.nixosSystem {
   inherit system;
   modules = [
     ./configuration.nix
-    ({ pkgs, ... }: {
+    ({ pkgs, ... }:
+      let
+        septabee = import ../../packages/septabee { inherit pkgs inputs; };
+        stagedDir = "/var/lib/septabee/${builtins.baseNameOf "${septabee}"}";
+        launcher = pkgs.writeShellScript "septabee-launch" ''
+          export SEPTABEE_LINK_THINGY=${pkgs.stdenv.cc.bintools.dynamicLinker}
+          export SEPTABEE_LIBRARBY=${septabee.septabeeRuntimeLibraries}
+          exec ${stagedDir}/.septabee-wrapped "$@"
+        '';
+      in
+    {
       security.wrappers.septabee = {
-        source = "${import ../../packages/septabee { inherit pkgs inputs; }}/bin/septabee";
+        source = "${launcher}";
         owner = "root";
         group = "wheel";
         permissions = "u=rx,g=rx,o=";
-        capabilities = "cap_sys_nice+ep";
+        capabilities = "cap_sys_nice,cap_sys_resource+ep";
+      };
+      system.activationScripts.septabeeCapability = {
+        deps = [ "users" ];
+        text = ''
+          install -d -o root -g wheel -m 0750 ${stagedDir}
+          install -o root -g wheel -m 0550 ${septabee}/bin/.septabee-wrapped ${stagedDir}/.septabee-wrapped.tmp
+          ${pkgs.libcap}/bin/setcap cap_sys_nice,cap_sys_resource=ep ${stagedDir}/.septabee-wrapped.tmp
+          mv -f ${stagedDir}/.septabee-wrapped.tmp ${stagedDir}/.septabee-wrapped
+          ln -sfn ${septabee}/bin/* ${stagedDir}/
+        '';
       };
     })
     {
