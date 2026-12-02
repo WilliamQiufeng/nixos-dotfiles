@@ -5,17 +5,12 @@ let
   });
   original = inputs.septabee.packages.${pkgs.stdenv.hostPlatform.system}.default;
   oldWaylandPath = builtins.unsafeDiscardStringContext "${pkgs.wayland}/lib";
-  runtimeLibraries = pkgs.lib.makeLibraryPath (with pkgs; [
-    stdenv.cc.cc.lib
-    libx11
-    pipewire
-    vulkan-loader
-    wayland
-    libxkbcommon
-  ]);
 in
 original.overrideAttrs (old: {
-  passthru = (old.passthru or { }) // { septabeeRuntimeLibraries = runtimeLibraries; };
+  passthru = (old.passthru or { }) // {
+    septabeeRuntimeLibraries = builtins.replaceStrings
+      [ oldWaylandPath ] [ "${wayland}/lib" ] original.septabeeRuntimeLibraries;
+  };
   postFixup =
     if pkgs.lib.hasInfix oldWaylandPath old.postFixup then
       builtins.replaceStrings [ oldWaylandPath ] [ "${wayland}/lib" ] old.postFixup
