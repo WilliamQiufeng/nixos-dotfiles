@@ -43,6 +43,14 @@
     NODE_PATH = "$HOME/.npm-packages/lib/node_modules";
   };
 
+  xdg.desktopEntries.of-the-world = {
+    name = "Of The World";
+    exec = ''${pkgs.mgba}/bin/mgba-qt "${config.xdg.dataHome}/of-the-world/of-the-world.gbc"'';
+    icon = "applications-games";
+    terminal = false;
+    categories = [ "Game" ];
+  };
+
   home.packages = with pkgs; [
     (import ../../packages/neutrino { inherit pkgs; })
     (import ../../packages/neutrino-gui { inherit pkgs; })
@@ -64,6 +72,7 @@
     wireshark
     clash-verge-rev
     netease-cloud-music-gtk
+    pkgs-unstable.kazumi
     pkgs-unstable.osu-lazer-bin
 
     # Nix LSP
