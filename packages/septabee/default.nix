@@ -7,10 +7,6 @@ let
   oldWaylandPath = builtins.unsafeDiscardStringContext "${pkgs.wayland}/lib";
 in
 original.overrideAttrs (old: {
-  passthru = (old.passthru or { }) // {
-    septabeeRuntimeLibraries = builtins.replaceStrings
-      [ oldWaylandPath ] [ "${wayland}/lib" ] original.septabeeRuntimeLibraries;
-  };
   postFixup =
     if pkgs.lib.hasInfix oldWaylandPath old.postFixup then
       builtins.replaceStrings [ oldWaylandPath ] [ "${wayland}/lib" ] old.postFixup
