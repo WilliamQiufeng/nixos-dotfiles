@@ -36,13 +36,17 @@ let
   ];
 
   opengl-driver-lib = "/run/opengl-driver/lib:/run/opengl-driver-32/lib";
+  riderVmOptions = pkgs.writeText "rider64.vmoptions" ''
+    -Dawt.toolkit.name=WLToolkit
+  '';
 
-  rider = pkgs.jetbrains.rider.overrideAttrs (attrs: {
+  rider = pkgs.rider.overrideAttrs (attrs: {
     postInstall = ''
       # Wrap rider with extra tools and libraries
       mv $out/bin/rider $out/bin/.rider-toolless
       makeWrapper $out/bin/.rider-toolless $out/bin/rider \
         --argv0 rider \
+        --set-default RIDER_VM_OPTIONS "${riderVmOptions}" \
         --prefix PATH : "${lib.makeBinPath extra-path}" \
         --set DOTNET_ROOT "${dotnetSdk}/share/dotnet" \
         --set DOTNET_ROOT_X64 "${dotnetSdk}/share/dotnet" \
@@ -61,8 +65,6 @@ in
 
     dotnetSdk
     mono
-    (rider.override {
-      vmopts = "-Dawt.toolkit.name=WLToolkit";
-    })
+    rider
   ];
 }

@@ -212,6 +212,7 @@
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [
     "dotnet-sdk-6.0.428"
+    "rider-2026.2.4"
   ];
 
   environment = {

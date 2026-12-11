@@ -66,7 +66,7 @@
     vscode
     qq
     wechat
-    zotero
+    (import ../../packages/zotero { inherit pkgs; })
     localsend
     prismlauncher
     wireshark
