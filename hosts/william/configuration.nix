@@ -94,9 +94,9 @@
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   security.pam.loginLimits = [
-    { domain = "william"; item = "rtprio"; type = "-"; value = "99"; }
+    { domain = "william"; item = "rtprio"; type = "-"; value = "95"; }
   ];
-  systemd.user.extraConfig = "DefaultLimitRTPRIO=99";
+  systemd.user.settings.Manager.DefaultLimitRTPRIO = 95;
   security.pki.caCertificateBlacklist = [
     "Comodo AAA Services root"
     "emSign ECC Root CA - G3"
