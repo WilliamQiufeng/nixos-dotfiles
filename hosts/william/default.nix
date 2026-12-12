@@ -23,6 +23,17 @@ nixpkgs.lib.nixosSystem {
       nixpkgs.overlays = [
         nix4vscode.overlays.default
         (final: prev: {
+          # The Wayback snapshot for 4.1.13.29 serves 4.1.13.26.
+          wechat = prev.wechat.overrideAttrs (old: {
+            src =
+              if old.version == "4.1.13.29" then
+                prev.fetchurl {
+                  inherit (old.passthru.source.upstream) url;
+                  inherit (old.passthru.source.src) hash;
+                }
+              else
+                old.src;
+          });
           qq = prev.qq.overrideAttrs (old: {
             src = prev.fetchurl {
               url = "https://github.com/libzonda/Linux-QQ-release/releases/download/3.2.27/QQ_3.2.27_260401_amd64_01.deb";
