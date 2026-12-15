@@ -119,6 +119,15 @@
     
   ];
 
+  home.file.".docker/config.json".text = builtins.toJSON {
+    proxies = {
+      default = {
+        httpProxy = "http://172.17.0.1:7897";
+        httpsProxy = "http://172.17.0.1:7897";
+        noProxy = "localhost,127.0.0.1";
+      };
+    };
+  };
 
   # ----- GIT -----
   programs.git = {

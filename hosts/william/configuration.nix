@@ -149,6 +149,14 @@
   # Docker
   virtualisation.docker.enable = true;
   virtualisation.docker.storageDriver = "btrfs";
+  systemd.services.docker.environment = {
+    HTTP_PROXY = "http://127.0.0.1:7897";
+    HTTPS_PROXY = "http://127.0.0.1:7897";
+    NO_PROXY = "localhost,127.0.0.1,::1";
+  };
+  networking.proxy.default = "http://127.0.0.1:7897";
+  networking.proxy.noProxy = "localhost,127.0.0.1,::1";
+  networking.firewall.allowedTCPPorts = [ 7897 ];
 
   systemd.user.services.swaybg = {
     enable = true;
