@@ -93,10 +93,13 @@
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
+  # Septabee's --realtime-poke sets both RTPRIO limits to 99 on startup.
+  # Keep the default at 95 and allow it to raise its own limit.
   security.pam.loginLimits = [
-    { domain = "william"; item = "rtprio"; type = "-"; value = "95"; }
+    { domain = "william"; item = "rtprio"; type = "soft"; value = "95"; }
+    { domain = "william"; item = "rtprio"; type = "hard"; value = "99"; }
   ];
-  systemd.user.settings.Manager.DefaultLimitRTPRIO = 95;
+  systemd.user.settings.Manager.DefaultLimitRTPRIO = "95:99";
   security.pki.caCertificateBlacklist = [
     "Comodo AAA Services root"
   ];
