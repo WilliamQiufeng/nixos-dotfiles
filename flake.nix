@@ -8,11 +8,6 @@
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    reaper-flake = {
-      url = "github:9Prestidigitator/reaper-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     septabee = {
       url = "github:WilliamQiufeng/septabee-flake";
       inputs.nixpkgs.follows = "nixpkgs";
