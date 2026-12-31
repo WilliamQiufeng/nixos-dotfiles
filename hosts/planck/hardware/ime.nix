@@ -3,6 +3,13 @@
   # 中文输入法（fcitx5）。设置改编自 nixos-dotfiles 的 packages/ime.nix：
   # 去掉 mozc 与日语分组，只保留拼音；触发键从 "Tools" 改回 fcitx5 默认的 Control+Space，
   # 因为 MateBook E 的键盘上没有 Tools 键。不设 ignoreUserConfig，这样用户词库能正常保存。
+  environment.systemPackages = [ pkgs.gnomeExtensions.kimpanel ];
+  programs.dconf.profiles.user.databases = [
+    {
+      settings."org/gnome/shell".enabled-extensions = [ pkgs.gnomeExtensions.kimpanel.extensionUuid ];
+    }
+  ];
+
   i18n.inputMethod = {
     type = "fcitx5";
     enable = true;
