@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+rev=$(cat firmware.rev)
+if ! test -d firmware/.git; then
+  git clone --single-branch -b planck-firmware git@github.com:WilliamQiufeng/pak-planck.git firmware
+fi
+if ! git -C firmware cat-file -e "$rev^{commit}" 2>/dev/null; then
+  git -C firmware fetch origin planck-firmware
+fi
+git -C firmware checkout --detach "$rev"
+nix eval --impure --raw --file firmware.nix
+echo

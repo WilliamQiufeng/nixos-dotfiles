@@ -1,0 +1,72 @@
+set -euo pipefail
+esp=/boot/efi
+mountpoint -q "$esp" || mount "$esp"
+[[ $(findmnt -nro FSTYPE -M "$esp") == vfat ]]
+[[ $(findmnt -nro UUID -M "$esp") == 504C-414E ]]
+[[ -s $esp/EFI/BOOT/BOOTAA64.EFI ]]
+[[ -e /dev/disk/by-label/PLANCKNIX ]]
+exec 8>/run/planck-efi.lock
+flock 8
+roots=/nix/var/nix/gcroots/planck
+mkdir -p "$roots" "$esp/planck"
+current=$(readlink -e "$1")
+previous=
+# Prefer the system actually installed by the last successful hook.
+for p in "$roots/current" "$roots/previous" /run/booted-system /run/current-system; do
+  candidate=$(readlink -e "$p" || true)
+  if [[ -n $candidate && $candidate != "$current" && -x $candidate/init ]]; then
+    previous=$candidate
+    break
+  fi
+done
+menu=$esp/EFI/BOOT/grub.cfg
+tmp=$menu.next
+printf 'set default=0\nset timeout=9\n' >"$tmp"
+stage() {
+  local source=$1 name=$2
+  if [[ ! -s $esp/planck/$name ]]; then
+    cp -L "$source" "$esp/planck/$name.next"
+    mv -T "$esp/planck/$name.next" "$esp/planck/$name"
+  fi
+}
+entry() {
+  local system=$1 title=$2 key kernel dtb params initrd
+  [[ $system =~ ^/nix/store/[a-z0-9]{32}-nixos-system-planck-[a-zA-Z0-9.+_-]+$ ]]
+  [[ -x $system/init && -s $system/initrd ]]
+  kernel=$system/kernel
+  dtb=$system/dtbs/qcom/sdm850-huawei-matebook-e-2019.dtb
+  [[ $(sha256sum "$kernel" | cut -d' ' -f1) == bf55ffb46908107e3cfbe1cc055b285410fb21260ea381dbaf1cad1eda973214 ]]
+  [[ $(sha256sum "$dtb" | cut -d' ' -f1) == 4737b1735ceb60435a6f2272de4ee9d3135005cdbe4da55adc989962d4fc238e ]]
+  stage "$kernel" Image4
+  stage "$dtb" planck4.dtb
+  key=$(sha256sum "$system/initrd" | cut -c1-32)
+  initrd=initrd-$key
+  stage "$system/initrd" "$initrd"
+  params=$(cat "$system/kernel-params")
+  [[ " $params " == *" root=fstab "* && " $params " == *" module_blacklist=ufs_qcom "* ]]
+  cat >>"$tmp" <<MENU
+menuentry 'NixOS - $title' {
+  linux /planck/Image4 init=$system/init $params console=tty0
+  devicetree /planck/planck4.dtb
+  initrd /planck/$initrd
+}
+menuentry 'NixOS - $title - Wi-Fi (read-only modem)' {
+  linux /planck/Image4 init=$system/init ${params/module_blacklist=ufs_qcom/planck.wifi=1} console=tty0
+  devicetree /planck/planck4.dtb
+  initrd /planck/$initrd
+}
+MENU
+}
+entry "$current" Current
+if [[ -n $previous ]]; then entry "$previous" Previous; fi
+# Keep both closures reachable even when old profiles are garbage collected.
+ln -sfn "$current" "$roots/current"
+if [[ -n $previous ]]; then ln -sfn "$previous" "$roots/previous"; fi
+sync -f "$esp"
+mv -T "$tmp" "$menu"
+sync -f "$esp"
+for f in "$esp"/planck/initrd-*; do
+  [[ -f $f && ${f##*/} =~ ^initrd-[a-z0-9]{32}$ ]] || continue
+  grep -Fq "/planck/${f##*/}" "$menu" || rm -- "$f"
+done
+echo "PLANCK_EFI_OK $current"

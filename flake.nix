@@ -2,6 +2,10 @@
   description = "NixOS configuration";
 
   inputs = {
+    planckPkgs = {
+      url = "github:NixOS/nixpkgs/3d46470bb3030020f7e1361f33514854f5bfa86d";
+      flake = false;
+    };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs_2505.url = "github:nixos/nixpkgs/nixos-25.05";
     nixpkgs_unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -46,6 +50,7 @@
     in
     {
       nixosConfigurations = {
+        planck = import ./hosts/planck { inherit inputs; };
         william = import ./hosts/william {
           inherit system;
           inherit home-manager;

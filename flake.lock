@@ -118,7 +118,8 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs_2505": "nixpkgs_2505",
         "nixpkgs_unstable": "nixpkgs_unstable",
-        "septabee": "septabee"
+        "septabee": "septabee",
+        "planckPkgs": "planckPkgs"
       }
     },
     "septabee": {
@@ -154,6 +155,23 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "planckPkgs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782545840,
+        "narHash": "sha256-PkBPmP5ofNtunCU7/tfn6wi9OLlzFGcHAqqmY+/mwUI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "3d46470bb3030020f7e1361f33514854f5bfa86d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "3d46470bb3030020f7e1361f33514854f5bfa86d",
         "type": "github"
       }
     }

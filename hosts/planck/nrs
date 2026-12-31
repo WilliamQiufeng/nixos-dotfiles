@@ -1,0 +1,13 @@
+set -eu
+if [ "$(id -u)" != 0 ]; then exec sudo "$0" "$@"; fi
+case "${1:-switch}" in
+  switch|test|boot|build) action=${1:-switch}; if [ "$#" -gt 0 ]; then shift; fi ;;
+  rollback)
+    target=$(readlink -e /nix/var/nix/gcroots/planck/previous)
+    test -x "$target/bin/switch-to-configuration"
+    /run/current-system/sw/bin/planck-install-efi "$target"
+    nix-env -p /nix/var/nix/profiles/system --set "$target"
+    exec "$target/bin/switch-to-configuration" test ;;
+  *) echo "usage: nrs [switch|boot|test|build|rollback] [options]" >&2; exit 2 ;;
+esac
+exec nixos-rebuild "$action" --impure --flake /home/planck/nixos-dotfiles#planck "$@"
